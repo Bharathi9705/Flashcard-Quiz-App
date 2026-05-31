@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcard Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="workspace" aria-label="Flashcard quiz">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Study Deck</p>
+          <h1>Flashcard Quiz App</h1>
+        </div>
+        <div class="counter" aria-live="polite">
+          <span id="cardNumber">1</span>
+          <span>/</span>
+          <span id="cardTotal">1</span>
+        </div>
+      </header>
+
+      <section class="flashcard-panel">
+        <button class="flashcard" id="flashcard" type="button" aria-label="Current flashcard">
+          <span class="card-label" id="cardSide">Question</span>
+          <span class="card-text" id="cardText"></span>
+        </button>
+
+        <div class="actions">
+          <button class="secondary" id="previousBtn" type="button">Previous</button>
+          <button class="primary" id="showAnswerBtn" type="button">Show Answer</button>
+          <button class="secondary" id="nextBtn" type="button">Next</button>
+        </div>
+      </section>
+    </section>
+
+    <aside class="editor" aria-label="Manage flashcards">
+      <h2>Add or Edit Flashcard</h2>
+
+      <form id="cardForm">
+        <label for="questionInput">Question</label>
+        <textarea id="questionInput" rows="4" placeholder="Example: What does HTML stand for?" required></textarea>
+
+        <label for="answerInput">Answer</label>
+        <textarea id="answerInput" rows="4" placeholder="Example: HyperText Markup Language" required></textarea>
+
+        <div class="form-actions">
+          <button class="primary" id="saveBtn" type="submit">Add Card</button>
+          <button class="ghost" id="cancelEditBtn" type="button" hidden>Cancel Edit</button>
+        </div>
+      </form>
+
+      <div class="deck-header">
+        <h2>Your Cards</h2>
+        <button class="danger" id="deleteBtn" type="button">Delete Current</button>
+      </div>
+
+      <ul class="deck-list" id="deckList" aria-label="Flashcard list"></ul>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

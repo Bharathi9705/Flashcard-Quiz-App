@@ -1,0 +1,1459 @@
+/* ==========================================================================
+   AURAPROJECT: RESUME BUILDER STYLING SYSTEM
+   DESIGN STYLE: PREMIUM DARK GLASSMORPHIC DASHBOARD / CLEAN GRAPHIC PREVIEW
+   ========================================================================== */
+
+/* Design Tokens & CSS Variables */
+:root {
+  /* Dashboard UI Variables (Aura Obsidian Dark Theme) */
+  --dashboard-bg: #090b11;
+  --panel-bg: rgba(18, 22, 35, 0.72);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --panel-border-glow: rgba(168, 85, 247, 0.25);
+  --ink-primary: #f3f4f6;
+  --ink-muted: #9ca3af;
+  --ink-dark: #1f2937;
+
+  --primary-gradient: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
+  --accent-purple: #a855f7;
+  --accent-blue: #3b82f6;
+  --accent-red: #ef4444;
+  --accent-green: #10b981;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.65);
+
+  /* Resume Printing/Layout Defaults */
+  --resume-bg: #ffffff;
+  --resume-ink: #1f2937;
+  --resume-muted: #4b5563;
+  --resume-spacing-base: 24px;
+
+  /* Resume Template Accent Variables */
+  --res-primary: #2563eb;
+  /* Slate Blue */
+  --res-secondary: #1e40af;
+  --res-accent-bg: rgba(37, 99, 235, 0.08);
+  --res-border: #e5e7eb;
+}
+
+/* Base Resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--dashboard-bg);
+  color: var(--ink-primary);
+  font-family: 'Outfit', 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* Floating Light Orbs (Glow Background) */
+.glow-container {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.15;
+}
+
+.orb-1 {
+  width: 400px;
+  height: 400px;
+  background: var(--accent-purple);
+  top: -100px;
+  left: -100px;
+  animation: floatOrb 25s infinite alternate;
+}
+
+.orb-2 {
+  width: 500px;
+  height: 500px;
+  background: var(--accent-blue);
+  bottom: -150px;
+  right: -100px;
+  animation: floatOrb 30s infinite alternate-reverse;
+}
+
+.orb-3 {
+  width: 300px;
+  height: 300px;
+  background: var(--accent-purple);
+  top: 40%;
+  right: 20%;
+  opacity: 0.08;
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(50px, 80px) scale(1.15);
+  }
+}
+
+/* Core Layout Shell */
+.app-shell {
+  display: grid;
+  grid-template-columns: 460px 1fr;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   LEFT EDITOR PANEL STYLES
+   ========================================================================== */
+.editor-section {
+  background: rgba(10, 12, 19, 0.95);
+  border-right: 1px solid var(--panel-border);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  z-index: 10;
+  box-shadow: 10px 0 30px rgba(0, 0, 0, 0.35);
+}
+
+.editor-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--panel-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(14, 17, 28, 0.8);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.spark-icon {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eyebrow {
+  font-size: 0.65rem;
+  color: var(--accent-purple);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: block;
+}
+
+.logo-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.editor-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Frosted Accordion Components */
+.accordion {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-sm);
+}
+
+.accordion[open] {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: var(--shadow-lg);
+}
+
+.accordion-trigger {
+  padding: 16px 20px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+  list-style: none;
+  background: rgba(255, 255, 255, 0.01);
+  transition: background 0.2s;
+}
+
+.accordion-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-trigger:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.trigger-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-primary);
+}
+
+.trigger-label svg {
+  color: var(--accent-blue);
+  transition: transform 0.3s;
+}
+
+.accordion[open] .trigger-label svg {
+  color: var(--accent-purple);
+}
+
+.accordion-arrow {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--ink-muted);
+  border-bottom: 2px solid var(--ink-muted);
+  transform: rotate(45deg);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-right: 4px;
+}
+
+.accordion[open] .accordion-arrow {
+  transform: rotate(-135deg);
+}
+
+.accordion-body {
+  padding: 20px;
+  border-top: 1px solid var(--panel-border);
+  background: rgba(0, 0, 0, 0.15);
+}
+
+/* Grid Forms */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.col-span-2 {
+  grid-column: span 2;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* High-end Styled Inputs */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="password"],
+textarea,
+select {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+  font-family: inherit;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent-blue);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.15);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.help-text {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+/* Skill Tags Styles */
+.input-with-btn {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+}
+
+.skills-categories-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.skill-group-container h3 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+}
+
+.skills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px dashed rgba(255, 255, 255, 0.05);
+}
+
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 4px 10px 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.skill-pill button {
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.skill-pill button:hover {
+  color: var(--accent-red);
+}
+
+/* Button & Action Components */
+button {
+  font-family: inherit;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--primary-gradient);
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(168, 85, 247, 0.4);
+  opacity: 0.95;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--ink-primary);
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn-secondary.danger {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.15);
+}
+
+.btn-secondary.danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.btn-dashed {
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  color: var(--accent-blue);
+  font-weight: 600;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-dashed:hover {
+  border-color: var(--accent-blue);
+  background: rgba(59, 130, 246, 0.03);
+}
+
+.ai-pill-btn {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(59, 130, 246, 0.15) 100%);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  color: #c084fc;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ai-pill-btn:hover {
+  border-color: var(--accent-purple);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.25) 0%, rgba(59, 130, 246, 0.25) 100%);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+}
+
+/* Spinner Rotate Animation for AI icon */
+@keyframes sparkSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.spark-spin-active {
+  animation: sparkSpin 2.5s infinite linear;
+}
+
+/* Dynamic Repeater Forms (Experience / Education / Projects) */
+.repeater-card {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.card-remove-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.card-remove-btn:hover {
+  color: var(--accent-red);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.repeater-card-header {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.clickable-label {
+  cursor: pointer;
+}
+
+.data-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+
+/* ==========================================================================
+   RIGHT PREVIEW SECTION & CUSTOMIZER TOOLBAR
+   ========================================================================== */
+.preview-section {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #111422;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glass Customizer Toolbar */
+.customizer-toolbar {
+  background: rgba(14, 18, 30, 0.8);
+  border-bottom: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px);
+  padding: 16px 28px;
+  display: grid;
+  grid-template-columns: repeat(4, auto) 1fr;
+  gap: 24px;
+  align-items: center;
+  z-index: 5;
+}
+
+.customizer-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.customizer-group label {
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.styled-select {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--ink-primary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  min-width: 170px;
+  cursor: pointer;
+}
+
+.styled-select option {
+  background-color: var(--dashboard-bg);
+  color: var(--ink-primary);
+}
+
+/* Palette Swatches */
+.palette-swatches {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 28px;
+}
+
+.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sw-blue {
+  background: #2563eb;
+}
+
+.sw-emerald {
+  background: #10b981;
+}
+
+.sw-rose {
+  background: #f43f5e;
+}
+
+.sw-dark {
+  background: #1f2937;
+}
+
+.swatch.active {
+  border-color: #ffffff;
+  transform: scale(1.2);
+}
+
+.font-sizing input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.1);
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  width: 110px;
+}
+
+.font-sizing input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-purple);
+  cursor: pointer;
+}
+
+.toolbar-actions {
+  justify-self: end;
+}
+
+/* Status bar below Customizer toolbar */
+.preview-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 28px;
+  background: rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-green);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-green);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-green);
+  animation: pulseActive 1.6s infinite;
+}
+
+@keyframes pulseActive {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.btn-zoom {
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.btn-zoom:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Dynamic Viewport & Scroll Area */
+.preview-viewport-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: radial-gradient(circle at center, #1b1e30 0%, #0d0f19 100%);
+}
+
+/* ==========================================================================
+   RESUME RENDERED SHEET (A4 SPECIFIC STYLING)
+   ========================================================================== */
+.resume-sheet {
+  background: var(--resume-bg);
+  color: var(--resume-ink);
+  width: 800px;
+  min-height: 1050px;
+  padding: calc(var(--resume-spacing-base) * 1.5) calc(var(--resume-spacing-base) * 1.8);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scale(var(--scale-factor));
+  transform-origin: top center;
+  box-shadow: var(--shadow-xl);
+  overflow-wrap: break-word;
+  line-height: 1.45;
+}
+
+/* Customizer Fonts Configurations */
+.resume-sheet.font-tech {
+  font-family: 'Inter', sans-serif;
+}
+
+.resume-sheet.font-tech h1,
+.resume-sheet.font-tech h2,
+.resume-sheet.font-tech h3 {
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.resume-sheet.font-exec {
+  font-family: 'Outfit', sans-serif;
+}
+
+.resume-sheet.font-exec h1,
+.resume-sheet.font-exec h2,
+.resume-sheet.font-exec h3,
+.resume-sheet.font-exec .section-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+}
+
+.resume-sheet.font-academic {
+  font-family: 'Roboto', sans-serif;
+}
+
+.resume-sheet.font-academic h1,
+.resume-sheet.font-academic h2,
+.resume-sheet.font-academic h3,
+.resume-sheet.font-academic p,
+.resume-sheet.font-academic li {
+  font-family: 'Merriweather', serif;
+}
+
+.resume-sheet.font-editorial {
+  font-family: 'Inter', sans-serif;
+}
+
+.resume-sheet.font-editorial h1,
+.resume-sheet.font-editorial h2,
+.resume-sheet.font-editorial h3,
+.resume-sheet.font-editorial p,
+.resume-sheet.font-editorial li {
+  font-family: 'Lora', serif;
+}
+
+/* Color Palettes configurations on Resume */
+.resume-sheet.color-blue {
+  --res-primary: #1d4ed8;
+  /* Tech Cobalt */
+  --res-secondary: #1e3a8a;
+  --res-accent-bg: #eff6ff;
+  --res-border: #e2e8f0;
+}
+
+.resume-sheet.color-emerald {
+  --res-primary: #047857;
+  /* Forest Emerald */
+  --res-secondary: #064e3b;
+  --res-accent-bg: #ecfdf5;
+  --res-border: #d1fae5;
+}
+
+.resume-sheet.color-rose {
+  --res-primary: #be123c;
+  /* Rose Crimson */
+  --res-secondary: #881337;
+  --res-accent-bg: #fff1f2;
+  --res-border: #ffe4e6;
+}
+
+.resume-sheet.color-dark {
+  --res-primary: #1f2937;
+  /* Obsidian Black */
+  --res-secondary: #111827;
+  --res-accent-bg: #f3f4f6;
+  --res-border: #e5e7eb;
+}
+
+/* Standard structural components for inside resume */
+.resume-section {
+  margin-bottom: calc(var(--resume-spacing-base) * 0.95);
+}
+
+.section-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--res-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 2px solid var(--res-primary);
+  padding-bottom: 4px;
+  margin-bottom: calc(var(--resume-spacing-base) * 0.5);
+  display: flex;
+  align-items: center;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: calc(var(--resume-spacing-base) * 0.6);
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 4px;
+}
+
+.timeline-role {
+  font-weight: 700;
+  color: var(--resume-ink);
+}
+
+.timeline-company {
+  font-weight: 500;
+  color: var(--res-primary);
+}
+
+.timeline-date {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--resume-muted);
+}
+
+.timeline-body {
+  font-size: 0.84rem;
+  color: var(--resume-muted);
+  text-align: justify;
+}
+
+.timeline-bullets {
+  list-style-type: none;
+  margin-top: 5px;
+}
+
+.timeline-bullets li {
+  position: relative;
+  padding-left: 14px;
+  margin-bottom: 3px;
+  font-size: 0.84rem;
+  color: var(--resume-muted);
+}
+
+.timeline-bullets li::before {
+  content: "•";
+  color: var(--res-primary);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+/* Skills Render blocks */
+.resume-skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resume-skill-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  font-size: 0.84rem;
+  align-items: flex-start;
+}
+
+.resume-skill-cat {
+  font-weight: 700;
+  color: var(--resume-ink);
+}
+
+.resume-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.resume-tag {
+  background: var(--res-accent-bg);
+  border: 1px solid var(--res-border);
+  color: var(--res-secondary);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   LAYOUT TEMPLATE 1: MODERN TECH
+   ========================================================================== */
+.template-tech .header-block {
+  margin-bottom: calc(var(--resume-spacing-base) * 1);
+  border-left: 5px solid var(--res-primary);
+  padding-left: calc(var(--resume-spacing-base) * 0.7);
+}
+
+.template-tech h1 {
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: var(--resume-ink);
+  line-height: 1.05;
+}
+
+.template-tech .header-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--res-primary);
+  margin-bottom: 6px;
+}
+
+.template-tech .contact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--resume-muted);
+  font-weight: 500;
+}
+
+.template-tech .contact-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.template-tech .contact-item a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.template-tech .contact-item a:hover {
+  text-decoration: underline;
+  color: var(--res-primary);
+}
+
+.template-tech .summary-text {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--resume-muted);
+}
+
+
+/* ==========================================================================
+   LAYOUT TEMPLATE 2: CLASSIC EXECUTIVE (Centered & Clean Serif Elegant)
+   ========================================================================== */
+.template-exec {
+  text-align: center;
+}
+
+.template-exec .header-block {
+  margin-bottom: calc(var(--resume-spacing-base) * 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.template-exec h1 {
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: var(--resume-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.template-exec .header-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--res-primary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+.template-exec .contact-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.78rem;
+  color: var(--resume-muted);
+  border-top: 1px solid var(--res-border);
+  border-bottom: 1px solid var(--res-border);
+  padding: 8px 0;
+  width: 100%;
+}
+
+.template-exec .contact-item {
+  display: flex;
+  align-items: center;
+}
+
+.template-exec .contact-item a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.template-exec .resume-section {
+  text-align: left;
+}
+
+.template-exec .section-title {
+  justify-content: center;
+  border-bottom: 1px solid var(--res-primary);
+  font-size: 0.88rem;
+}
+
+.template-exec .summary-text {
+  font-size: 0.84rem;
+  text-align: justify;
+  line-height: 1.5;
+}
+
+
+/* ==========================================================================
+   LAYOUT TEMPLATE 3: CREATIVE ACCENT (Left Sidebar block + layout details)
+   ========================================================================== */
+.template-creative {
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 1050px;
+}
+
+.template-creative .sidebar-accent {
+  background: var(--res-accent-bg);
+  border-right: 1px solid var(--res-border);
+  padding: calc(var(--resume-spacing-base) * 1.5) calc(var(--resume-spacing-base) * 0.95);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.template-creative .main-body {
+  padding: calc(var(--resume-spacing-base) * 1.5) calc(var(--resume-spacing-base) * 1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.template-creative h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--resume-ink);
+  line-height: 1.1;
+}
+
+.template-creative .header-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--res-primary);
+  margin-top: 4px;
+}
+
+.template-creative .contact-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--resume-muted);
+  word-break: break-all;
+}
+
+.template-creative .contact-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.template-creative .contact-item a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.template-creative .contact-item a:hover {
+  text-decoration: underline;
+}
+
+.template-creative .section-title {
+  font-size: 0.84rem;
+  border-bottom: 2px solid var(--res-primary);
+}
+
+.template-creative .sidebar-accent .section-title {
+  border-bottom-color: var(--res-secondary);
+  color: var(--res-secondary);
+}
+
+.template-creative .summary-text {
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.template-creative .resume-skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.template-creative .resume-skill-row {
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+
+/* ==========================================================================
+   LAYOUT TEMPLATE 4: SLEEK MINIMALIST (Clean Single Column & Lots of Whitespace)
+   ========================================================================== */
+.template-minimal .header-block {
+  margin-bottom: calc(var(--resume-spacing-base) * 0.8);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--res-border);
+  padding-bottom: 12px;
+}
+
+.template-minimal h1 {
+  font-size: 1.95rem;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.03em;
+}
+
+.template-minimal .header-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--res-primary);
+}
+
+.template-minimal .contact-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 0.74rem;
+  color: var(--resume-muted);
+}
+
+.template-minimal .contact-item a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.template-minimal .contact-item a:hover {
+  color: var(--res-primary);
+}
+
+.template-minimal .section-title {
+  font-size: 0.84rem;
+  border-bottom: none;
+  font-weight: 700;
+  color: #111827;
+  padding-bottom: 0;
+  margin-bottom: 8px;
+}
+
+.template-minimal .summary-text {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--resume-muted);
+}
+
+.template-minimal .timeline-item {
+  padding-bottom: 8px;
+}
+
+.template-minimal .timeline-header {
+  font-size: 0.84rem;
+}
+
+
+/* ==========================================================================
+   SCROLLBAR & LOADING OVERLAYS
+   ========================================================================== */
+.scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* AI Processing Fullscreen Glass Screen Overlay */
+.ai-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(8, 10, 17, 0.82);
+  backdrop-filter: blur(12px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-modal-box {
+  background: rgba(20, 24, 40, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 40px;
+  width: 90%;
+  max-width: 440px;
+  text-align: center;
+  box-shadow: var(--shadow-xl);
+}
+
+.ai-spark-loader {
+  display: inline-block;
+  animation: sparkSpin 2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 20px;
+}
+
+.ai-modal-box h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--ink-primary);
+}
+
+.ai-modal-box p {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+
+/* ==========================================================================
+   RESPONSIVE DESIGN PREVIEW LAYOUTS
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+
+  .editor-section {
+    height: 100vh;
+    border-right: none;
+    border-bottom: 1px solid var(--panel-border);
+  }
+
+  .preview-section {
+    height: calc(100vh - 60px);
+  }
+
+  .customizer-toolbar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .toolbar-actions {
+    grid-column: span 2;
+    justify-self: stretch;
+  }
+
+  .toolbar-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .editor-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .quick-actions {
+    width: 100%;
+  }
+
+  .quick-actions button {
+    flex: 1;
+  }
+
+  .customizer-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar-actions {
+    grid-column: 1;
+  }
+}
+
+
+/* ==========================================================================
+   CRITICAL ADVANCED PRINT MEDIA STYLESHEET (PIXEL-PERFECT PDF GENERATION)
+   ========================================================================== */
+@media print {
+
+  /* Hide UI dashboard chrome elements completely */
+  .editor-section,
+  .customizer-toolbar,
+  .preview-status-bar,
+  .glow-container,
+  .ai-overlay,
+  .quick-actions,
+  button {
+    display: none !important;
+  }
+
+  /* Reset document background shell */
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    width: 100% !important;
+    height: auto !important;
+    font-size: 11pt !important;
+    /* Scale to print readable size */
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .app-shell {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  .preview-section {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  .preview-viewport-scroll {
+    display: block !important;
+    overflow: visible !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+  }
+
+  /* Force standard A4 size, clean margins, and clear background box shadows */
+  .resume-sheet {
+    transform: none !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 2.5cm 2cm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  /* Force background colors and colors to render during printer generation */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Print timeline breaks nicely */
+  .timeline-item {
+    page-break-inside: avoid !important;
+  }
+}

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="AuraResume - Interactive AI Resume Builder. Create and print premium resumes in real-time.">
+  <title>AuraResume | Interactive AI Resume Builder</title>
+  <!-- Google Fonts for premium typography pairings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="theme-astro">
+
+  <!-- Floating particles background for deep high-end dark mode aesthetics -->
+  <div class="glow-container" aria-hidden="true">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <main class="app-shell">
+
+    <!-- LEFT PANEL: Dynamic Form Editor -->
+    <section class="editor-section" aria-label="Resume Content Builder">
+      <header class="editor-header">
+        <div class="logo-area">
+          <div class="spark-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L14.85 9.15L22 12L14.85 14.85L12 22L9.15 14.85L2 12L9.15 9.15L12 2Z"
+                fill="url(#sparkGradient)" stroke="url(#sparkBorder)" stroke-width="1.5" />
+              <defs>
+                <linearGradient id="sparkGradient" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#a855f7" />
+                  <stop offset="100%" stop-color="#3b82f6" />
+                </linearGradient>
+                <linearGradient id="sparkBorder" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#c084fc" />
+                  <stop offset="100%" stop-color="#60a5fa" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <span class="eyebrow">AI Study Companion Suite</span>
+            <h1 class="logo-title">AuraResume</h1>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <button class="btn-secondary" id="demoBtn" type="button" title="Load sample developer resume">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            Demo Data
+          </button>
+          <button class="btn-secondary danger" id="resetBtn" type="button" title="Clear all fields">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+            Reset
+          </button>
+        </div>
+      </header>
+
+      <div class="editor-content scrollbar">
+
+        <!-- SECTION 1: Personal Details -->
+        <details class="accordion" open id="sec-personal">
+          <summary class="accordion-trigger">
+            <div class="trigger-label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span>Personal Details</span>
+            </div>
+            <span class="accordion-arrow"></span>
+          </summary>
+          <div class="accordion-body">
+            <div class="form-grid">
+              <div class="form-group col-span-2">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" placeholder="Sarah Jenkins" autocomplete="name">
+              </div>
+              <div class="form-group col-span-2">
+                <label for="jobTitle">Professional Title</label>
+                <input type="text" id="jobTitle" placeholder="Senior Frontend Engineer">
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="sarah.j@example.com" autocomplete="email">
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" placeholder="+1 (555) 019-2834" autocomplete="tel">
+              </div>
+              <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" placeholder="San Francisco, CA">
+              </div>
+              <div class="form-group">
+                <label for="website">Portfolio Website</label>
+                <input type="url" id="website" placeholder="https://sarahjenkins.dev">
+              </div>
+              <div class="form-group">
+                <label for="linkedin">LinkedIn URL</label>
+                <input type="url" id="linkedin" placeholder="linkedin.com/in/sarahj">
+              </div>
+              <div class="form-group">
+                <label for="github">GitHub Profile</label>
+                <input type="url" id="github" placeholder="github.com/sarahj-dev">
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- SECTION 2: Professional Summary & AI Enhancer -->
+        <details class="accordion" id="sec-summary">
+          <summary class="accordion-trigger">
+            <div class="trigger-label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              <span>Professional Summary</span>
+            </div>
+            <span class="accordion-arrow"></span>
+          </summary>
+          <div class="accordion-body">
+            <div class="form-group">
+              <div class="label-row">
+                <label for="summaryInput">Summary Bio</label>
+                <button type="button" class="ai-pill-btn" id="aiPolishSummaryBtn" title="Optimize with Gemini AI">
+                  <svg class="spark-spin" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.85 9.15L22 12L14.85 14.85L12 22L9.15 14.85L2 12L9.15 9.15L12 2Z" />
+                  </svg>
+                  <span>AI Polish</span>
+                </button>
+              </div>
+              <textarea id="summaryInput" rows="5"
+                placeholder="Passionate Frontend Engineer with 5+ years of experience building beautiful, scalable web architectures. Specialized in React, accessibility, and high-performance animations..."></textarea>
+              <span class="help-text">Type a rough summary and click "AI Polish" to elevate it into a results-oriented
+                executive bio.</span>
+            </div>
+          </div>
+        </details>
+
+        <!-- SECTION 3: Work Experience -->
+        <details class="accordion" id="sec-experience">
+          <summary class="accordion-trigger">
+            <div class="trigger-label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+              <span>Work Experience</span>
+            </div>
+            <span class="accordion-arrow"></span>
+          </summary>
+          <div class="accordion-body">
+            <div class="repeater-container" id="experienceList">
+              <!-- Dynamically populated work forms -->
+            </div>
+            <button class="btn-dashed w-full" id="addExperienceBtn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Add Professional Role
+            </button>
+          </div>
+        </details>
+
+        <!-- SECTION 4: Education -->
+        <details class="accordion" id="sec-education">
+          <summary class="accordion-trigger">
+            <div class="trigger-label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+              </svg>
+              <span>Education</span>
+            </div>
+            <span class="accordion-arrow"></span>
+          </summary>
+          <div class="accordion-body">
+            <div class="repeater-container" id="educationList">
+              <!-- Dynamically populated education forms -->
+            </div>
+            <button class="btn-dashed w-full" id="addEducationBtn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Add Degree / Academic Study
+            </button>
+          </div>
+        </details>
+
+        <!-- SECTION 5: Technical & Soft Skills -->
+        <details class="accordion" id="sec-skills">
+          <summary class="accordion-trigger">
+            <div class="trigger-label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+              <span>Skills Profile</span>
+            </div>
+            <span class="accordion-arrow"></span>
+          </summary>
+          <div class="accordion-body">
+            <div class="skills-manager">
+              <div class="form-group">
+                <label for="skillTagInput">Add Skill Tag</label>
+                <div class="input-with-btn">
+                  <input type="text" id="skillTagInput" placeholder="e.g. React, UI/UX, Python, French">
+                  <select id="skillCategory" title="Select skill category">
+                    <option value="tech">Technical / Core</option>
+                    <option value="tools">Tools / Frameworks</option>
+                    <option value="soft">Soft / Language</option>
+                  </select>
+                  <button type="button" class="btn-primary" id="addSkillBtn">Add</button>
+                </div>
+              </div>
+              <div class="skills-categories-grid">
+                <div class="skill-group-container">
+                  <h3>Technical / Core</h3>
+                  <div class="skills-wrap" id="techSkillsContainer"></div>
+                </div>
+                <div class="skill-group-container">
+                  <h3>Tools & Frameworks</h3>
+                  <div class="skills-wrap" id="toolSkillsContainer"></div>
+                </div>
+                <div class="skill-group-container">
+                  <h3>Soft & Other</h3>
+                  <div class="skills-wrap" id="softSkillsContainer"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- SECTION 6: Key Projects -->
+        <details class="accordion" id="sec-projects">
+          <summary class="accordion-trigger">
+            <div class="trigger-label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+              <span>Featured Projects</span>
+            </div>
+            <span class="accordion-arrow"></span>
+          </summary>
+          <div class="accordion-body">
+            <div class="repeater-container" id="projectsList">
+              <!-- Dynamically populated projects forms -->
+            </div>
+            <button class="btn-dashed w-full" id="addProjectBtn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Add Featured Project
+            </button>
+          </div>
+        </details>
+
+        <!-- SECTION 7: AI Settings Configuration -->
+        <details class="accordion" id="sec-settings">
+          <summary class="accordion-trigger">
+            <div class="trigger-label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+                </path>
+              </svg>
+              <span>AI & Integration Settings</span>
+            </div>
+            <span class="accordion-arrow"></span>
+          </summary>
+          <div class="accordion-body">
+            <div class="form-group">
+              <label for="geminiApiKey">Google Gemini API Key (Optional)</label>
+              <div class="input-with-btn">
+                <input type="password" id="geminiApiKey" placeholder="Paste your API key starting with AIza...">
+                <button type="button" class="btn-secondary" id="saveKeyBtn">Save</button>
+              </div>
+              <span class="help-text">If left empty, a powerful local study rule fallback will polish your summaries.
+                With an API key, we make live calls to `gemini-2.5-flash` in the browser! Your key stays securely in
+                your browser's private local storage.</span>
+            </div>
+
+            <div class="form-group">
+              <label>Data Backup Management</label>
+              <div class="data-actions">
+                <button type="button" class="btn-secondary" id="exportJsonBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  Export Workspace JSON
+                </button>
+                <label for="importJsonInput" class="btn-secondary clickable-label">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  Import Workspace JSON
+                </label>
+                <input type="file" id="importJsonInput" accept=".json" style="display: none;">
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: Customizer Workspace & Live Resume Sheet -->
+    <section class="preview-section" aria-label="Interactive Preview Dashboard">
+
+      <!-- Live customizer control bar -->
+      <header class="customizer-toolbar">
+        <div class="customizer-group">
+          <label for="templateSelect">Layout Style</label>
+          <select id="templateSelect" class="styled-select">
+            <option value="tech">Modern Tech Accent</option>
+            <option value="exec">Classic Executive Serif</option>
+            <option value="creative">Creative Sideblock</option>
+            <option value="minimal">Sleek Minimalist</option>
+          </select>
+        </div>
+
+        <div class="customizer-group">
+          <label for="fontSelect">Typography</label>
+          <select id="fontSelect" class="styled-select">
+            <option value="font-tech">Inter + Inter (Modern)</option>
+            <option value="font-exec">Playfair + Outfit (Executive)</option>
+            <option value="font-academic">Merriweather + Roboto (Classic)</option>
+            <option value="font-editorial">Lora + Inter (Editorial)</option>
+          </select>
+        </div>
+
+        <div class="customizer-group">
+          <label>Visual Color Theme</label>
+          <div class="palette-swatches">
+            <button class="swatch sw-blue active" data-color="blue" title="Cobalt Sea"></button>
+            <button class="swatch sw-emerald" data-color="emerald" title="Emerald Glass"></button>
+            <button class="swatch sw-rose" data-color="rose" title="Sunset Glow"></button>
+            <button class="swatch sw-dark" data-color="dark" title="Obsidian Minimal"></button>
+          </div>
+        </div>
+
+        <div class="customizer-group font-sizing">
+          <label for="spacingSlider">Card Padding</label>
+          <input type="range" id="spacingSlider" min="0.6" max="1.4" step="0.05" value="1"
+            title="Adjust margins and whitespace">
+        </div>
+
+        <div class="toolbar-actions">
+          <button class="btn-primary flex-center" id="pdfBtn" type="button"
+            title="Convert template into high-fidelity PDF">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9V2h12v7"></path>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            Export PDF
+          </button>
+        </div>
+      </header>
+
+      <!-- ZOOM / STATUS FLOATER -->
+      <div class="preview-status-bar">
+        <span class="live-badge">
+          <span class="pulse-dot"></span>
+          Live Rendering Workspace
+        </span>
+        <div class="zoom-controls">
+          <button type="button" id="zoomOut" class="btn-zoom" title="Zoom Out Preview">-</button>
+          <span id="zoomPercent">100%</span>
+          <button type="button" id="zoomIn" class="btn-zoom" title="Zoom In Preview">+</button>
+        </div>
+      </div>
+
+      <!-- Resume Page Container (Simulating visual standard Letter/A4 layout sheets) -->
+      <div class="preview-viewport-scroll scrollbar">
+        <div class="resume-sheet shadow-2xl font-tech color-blue" id="resumeSheet" style="--scale-factor: 1;">
+          <!-- Content dynamically rendered here by the app.js engine -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- AI Processing Backdrop loader -->
+  <div class="ai-overlay" id="aiOverlay" aria-hidden="true" style="display: none;">
+    <div class="ai-modal-box">
+      <div class="ai-spark-loader">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L14.85 9.15L22 12L14.85 14.85L12 22L9.15 14.85L2 12L9.15 9.15L12 2Z"
+            fill="url(#modalSparkGradient)" stroke="url(#modalSparkBorder)" stroke-width="1" />
+          <defs>
+            <linearGradient id="modalSparkGradient" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a855f7" />
+              <stop offset="100%" stop-color="#3b82f6" />
+            </linearGradient>
+            <linearGradient id="modalSparkBorder" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#c084fc" />
+              <stop offset="100%" stop-color="#60a5fa" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h2>Polishing with Gemini AI...</h2>
+      <p>Analyzing context and crafting action verbs to optimize resume metrics.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
